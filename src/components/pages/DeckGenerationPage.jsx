@@ -1,0 +1,383 @@
+/**
+ * DeckGenerationPage.jsx
+ *
+ * Project:     EY InfroneX Strategic Engagement Dashboard
+ * Description: Deck Generation page. Enables the analyst to compose, preview,
+ *              and export a client-ready presentation. Contains:
+ *                - Status strip (slides generated, last saved, AI quality score)
+ *                - Slide thumbnail grid with selection and preview toggle
+ *                - Slide editor panel with AI regeneration, notes, and export
+ *                - Animated AI processing overlay (spinner via @keyframes spin)
+ *
+ * CSS note:
+ *   The `spin` animation is defined in `src/styles/animations.css` and applied
+ *   via inline style `animation: 'spin 1s linear infinite'`.
+ */
+
+import { useState, useEffect } from 'react'
+import { CheckCircle2, Clock, BarChart2, TrendingUp, Archive, Wand2, Award, X, Download, RefreshCw, Eye } from 'lucide-react'
+import styles from './DeckGenerationPage.module.css'
+
+/* ── Slide thumbnail previews ── */
+function Thumb({ type, large = false }) {
+  const h = large ? 1.8 : 1
+  const bar = (w, ht = 8, color = '#E5E7EB', radius = 4, mt = 0) => (
+    <div style={{ width: w, height: ht * h, backgroundColor: color, borderRadius: radius, marginTop: mt * h, flexShrink: 0 }} />
+  )
+
+  if (type === 'executive') return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 * h }}>
+      {bar('78%')} {bar('52%')}
+      <div style={{ height: 52 * h, backgroundColor: '#FFFBEB', border: '1px solid #FEF3C7', borderRadius: 6, marginTop: 2 * h }} />
+      {bar('90%', 8, '#E5E7EB', 4, 2)}
+    </div>
+  )
+  if (type === 'financial') return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 * h }}>
+      <div style={{ display: 'flex', gap: 8 * h }}>
+        <div style={{ flex: 1, height: 52 * h, backgroundColor: '#DCFCE7', borderRadius: 6 }} />
+        <div style={{ flex: 1, height: 52 * h, backgroundColor: '#FEE2E2', borderRadius: 6 }} />
+      </div>
+      {bar('100%')}
+    </div>
+  )
+  if (type === 'risks') return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 7 * h }}>
+      {[['#FCA5A5', '#F87171'], ['#FCD34D', '#FBBF24'], ['#86EFAC', '#22C55E']].map(([, dot], i) => (
+        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 * h }}>
+          <div style={{ width: 8 * h, height: 8 * h, borderRadius: '50%', backgroundColor: dot, flexShrink: 0 }} />
+          {bar('88%', 8)}
+        </div>
+      ))}
+      <div style={{ height: 32 * h, backgroundColor: '#F3F4F6', borderRadius: 6, marginTop: 2 * h }} />
+    </div>
+  )
+  if (type === 'market') return (
+    <div>
+      <div style={{ height: 72 * h, backgroundColor: '#DBEAFE', border: '1px solid #BFDBFE', borderRadius: 8 }} />
+      {bar('60%', 8, '#E5E7EB', 4, 8)}
+    </div>
+  )
+  if (type === 'emea') return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 * h }}>
+      <div style={{ display: 'flex', gap: 6 * h, alignItems: 'flex-end', height: 60 * h }}>
+        <div style={{ flex: 1, height: 32 * h, backgroundColor: '#4ADE80', borderRadius: '4px 4px 0 0' }} />
+        <div style={{ flex: 1, height: 48 * h, backgroundColor: '#22C55E', borderRadius: '4px 4px 0 0' }} />
+        <div style={{ flex: 1, height: 60 * h, backgroundColor: '#16A34A', borderRadius: '4px 4px 0 0' }} />
+      </div>
+      <div style={{ height: 8 * h, backgroundColor: '#FEF9C3', borderRadius: 4 }} />
+    </div>
+  )
+  if (type === 'cost') return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 * h }}>
+      <div style={{ display: 'flex', gap: 8 * h }}>
+        <div style={{ width: '55%', height: 48 * h, backgroundColor: '#FEE2E2', borderRadius: 6 }} />
+        <div style={{ flex: 1, height: 48 * h, backgroundColor: '#DCFCE7', borderRadius: 6 }} />
+      </div>
+      {bar('70%')}
+    </div>
+  )
+  if (type === 'loading') return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 * h, opacity: 0.45 }}>
+      {bar('88%', 10)} {bar('64%', 10)} {bar('76%', 10)} {bar('50%', 10)}
+    </div>
+  )
+  if (type === 'loading2') return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 * h, opacity: 0.45 }}>
+      <div style={{ display: 'flex', gap: 6 }}>
+        {[1,2,3,4,5].map(i => <div key={i} style={{ flex: 1, height: 12 * h, backgroundColor: '#D1D5DB', borderRadius: 3 }} />)}
+      </div>
+      {bar('80%', 10, '#D1D5DB')} {bar('55%', 10, '#D1D5DB')}
+    </div>
+  )
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 * h, opacity: 0.3 }}>
+      {bar('70%', 10)} {bar('40%', 10)}
+    </div>
+  )
+}
+
+const STATUS_META = {
+  complete:   { label: 'COMPLETE',      color: '#16A34A', icon: <CheckCircle2 size={11} strokeWidth={2} /> },
+  generating: { label: 'GENERATING...', color: '#9CA3AF', icon: null },
+  pending:    { label: 'PENDING...',     color: '#C4C9D4', icon: null },
+}
+
+const SLIDE_DETAILS = {
+  1:  { bg: '#FFFBEB', notes: 'Covers overall strategic findings, key recommendations, and engagement objectives for board-level review.' },
+  2:  { bg: '#F0FDF4', notes: 'Revenue trend analysis, margin breakdown, and quarterly variance with forecast comparison charts.' },
+  3:  { bg: '#FFF1F2', notes: 'Risk register, mitigation strategies, and recommended actions ranked by impact and urgency.' },
+  4:  { bg: '#EFF6FF', notes: 'Competitive landscape, market sizing, and positioning trends across target segments.' },
+  5:  { bg: '#F0FDF4', notes: 'EMEA regional performance data, growth opportunities, and KPI tracking by country.' },
+  6:  { bg: '#FFF1F2', notes: 'Efficiency improvement roadmap, savings targets, and vendor consolidation recommendations.' },
+  7:  { bg: '#F5F3FF', notes: 'Technology modernisation roadmap and digital transformation milestones.' },
+  8:  { bg: '#EFF6FF', notes: 'Phased delivery timeline with resource allocation and dependency mapping.' },
+  9:  { bg: '#FFFBEB', notes: 'Capital requirements, ROI projections, and funding allocation by initiative.' },
+  10: { bg: '#FFF1F2', notes: 'Risk control framework, assessment matrix, and governance recommendations.' },
+  11: { bg: '#F0FDF4', notes: 'Vendor rationalisation strategy and preferred supplier roadmap.' },
+  12: { bg: '#F5F3FF', notes: 'Prioritised action items, owners, and 30/60/90-day milestones.' },
+}
+
+function SlideCard({ num, title, desc, status, type, onClick }) {
+  const meta = STATUS_META[status]
+  const dimmed = status !== 'complete'
+  return (
+    <div
+      onClick={onClick}
+      className={`card-glow ${styles.slideCard}`}
+      style={{ cursor: status === 'complete' ? 'pointer' : 'default' }}
+      onMouseEnter={e => { if (status === 'complete') { e.currentTarget.style.boxShadow = '0 4px 16px rgba(0,0,0,0.10)'; e.currentTarget.style.transform = 'translateY(-2px)' }}}
+      onMouseLeave={e => { e.currentTarget.style.boxShadow = ''; e.currentTarget.style.transform = '' }}
+    >
+      <div className={styles.slideCardTop}>
+        <div className={`${styles.slideNumBox} ${dimmed ? styles.slideNumBoxDimmed : styles.slideNumBoxActive}`}>
+          <span className={`${styles.slideNum} ${dimmed ? styles.slideNumDimmed : styles.slideNumActive}`}>{num}</span>
+        </div>
+        <span className={styles.slideStatusBadge} style={{ color: meta.color }}>
+          {meta.icon}{meta.label}
+        </span>
+      </div>
+      <p className={`${styles.slideTitle} ${dimmed ? styles.slideTitleDimmed : styles.slideTitleActive}`}>{title}</p>
+      <div className={styles.slideThumb}><Thumb type={type} /></div>
+      <p className={styles.slideDesc}>{desc}</p>
+    </div>
+  )
+}
+
+/* ── Slide preview modal ── */
+function SlideModal({ slide, onClose }) {
+  const detail = SLIDE_DETAILS[slide.num]
+  return (
+    <div className={styles.modalBackdrop} onClick={onClose}>
+      <div className={styles.modalBox} onClick={e => e.stopPropagation()}>
+        <div className={styles.modalHeader} style={{ backgroundColor: detail.bg }}>
+          <div className={styles.modalHeaderRow}>
+            <div className={styles.modalHeaderLeft}>
+              <div className={styles.modalNumBox}>
+                <span className={styles.modalNumText}>{slide.num}</span>
+              </div>
+              <div>
+                <p className={styles.modalPreviewLabel}>Slide Preview</p>
+                <h2 className={styles.modalSlideTitle}>{slide.title}</h2>
+              </div>
+            </div>
+            <button onClick={onClose} className={styles.modalCloseBtn}><X size={20} /></button>
+          </div>
+        </div>
+
+        <div className={styles.modalThumbArea}>
+          <div className={styles.modalThumbBox}>
+            <Thumb type={slide.type} large />
+          </div>
+        </div>
+
+        <div className={styles.modalBody}>
+          <p className={styles.modalNotesLabel}>Slide Notes</p>
+          <p className={styles.modalNotes}>{detail.notes}</p>
+          <div className={styles.modalActions}>
+            <button onClick={onClose} className={styles.modalOutlineBtn}>
+              <Eye size={14} /> Preview Full Slide
+            </button>
+            <button onClick={onClose} className={styles.modalPrimaryBtn}>
+              <Download size={14} /> Export Slide
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const INITIAL_SLIDES = [
+  { num: 1,  title: 'Executive Summary',             desc: 'Strategic overview & key findings',         status: 'complete',   type: 'executive' },
+  { num: 2,  title: 'Financial Overview',             desc: 'Revenue trends & margin analysis',          status: 'complete',   type: 'financial' },
+  { num: 3,  title: 'Key Risks & Recommendations',   desc: 'Strategic imperatives & mitigation',        status: 'complete',   type: 'risks'     },
+  { num: 4,  title: 'Market Analysis',               desc: 'Competitive positioning & trends',          status: 'complete',   type: 'market'    },
+  { num: 5,  title: 'EMEA Performance',              desc: 'Regional growth & opportunities',           status: 'complete',   type: 'emea'      },
+  { num: 6,  title: 'Cost Optimization',             desc: 'Efficiency improvements & savings',         status: 'complete',   type: 'cost'      },
+  { num: 7,  title: 'Technology Roadmap',            desc: 'Digital transformation plan',               status: 'generating', type: 'loading'   },
+  { num: 8,  title: 'Implementation Timeline',       desc: 'Phased delivery approach',                  status: 'generating', type: 'loading2'  },
+  { num: 9,  title: 'Investment Requirements',       desc: 'Capital allocation & ROI',                  status: 'pending',    type: 'pending'   },
+  { num: 10, title: 'Risk Mitigation Framework',     desc: 'Risk assessment & controls',                status: 'pending',    type: 'pending'   },
+  { num: 11, title: 'Vendor Consolidation Strategy', desc: 'Sourcing optimisation & roadmap',           status: 'pending',    type: 'pending'   },
+  { num: 12, title: 'Next Steps & Action Plan',      desc: 'Immediate priorities & ownership',          status: 'pending',    type: 'pending'   },
+]
+
+const METRICS = [
+  { Icon: Clock,      value: '12s',       label: 'Auto-generated',     iconColor: '#9CA3AF' },
+  { Icon: BarChart2,  value: '12 Slides', label: 'Client-ready',       iconColor: '#22C55E' },
+  { Icon: TrendingUp, value: '98%',       label: 'Engagement success',  iconColor: '#F472B6' },
+  { Icon: Archive,    value: '12',        label: 'Prior projects',      iconColor: '#9CA3AF' },
+]
+
+export default function DeckGenerationPage() {
+  const [slides, setSlides]         = useState(INITIAL_SLIDES)
+  const [generating, setGenerating] = useState(false)
+  const [done, setDone]             = useState(false)
+  const [toast, setToast]           = useState(null)
+  const [previewSlide, setPreview]  = useState(null)
+
+  const showToast = msg => { setToast(msg); setTimeout(() => setToast(null), 2800) }
+
+  const completeCount = slides.filter(s => s.status === 'complete').length
+  const inProgress    = slides.filter(s => s.status === 'generating').length
+  const pending       = slides.filter(s => s.status === 'pending').length
+
+  const handleGenerate = () => {
+    if (generating) return
+    if (done) {
+      setSlides(INITIAL_SLIDES)
+      setDone(false)
+      showToast('Deck reset — ready to re-generate')
+      return
+    }
+    setGenerating(true)
+    showToast('Generating remaining slides...')
+
+    const pendingNums = [7, 8, 9, 10, 11, 12]
+    pendingNums.forEach((num, i) => {
+      setTimeout(() => {
+        setSlides(prev => prev.map(s =>
+          s.num === num
+            ? { ...s, status: 'complete', type: s.type === 'loading' ? 'market' : s.type === 'loading2' ? 'financial' : ['executive','risks','emea','cost'][num - 9] || 'executive' }
+            : s
+        ))
+        if (i === pendingNums.length - 1) {
+          setGenerating(false)
+          setDone(true)
+          showToast('🎉 All 12 slides generated — deck is ready!')
+        }
+      }, (i + 1) * 900)
+    })
+  }
+
+  return (
+    <div className={styles.page}>
+
+      {toast && (
+        <div className={styles.toast}>
+          <CheckCircle2 size={15} color="#22C55E" />{toast}
+        </div>
+      )}
+
+      {previewSlide && <SlideModal slide={previewSlide} onClose={() => setPreview(null)} />}
+
+      <div className={styles.inner}>
+
+        {/* ── Hero card ── */}
+        <div className={`card-glow ${styles.heroCard}`}>
+
+          <div className={styles.heroTop}>
+            <div className={styles.heroLeft}>
+              <div className={styles.boardBadge}>
+                <Award size={14} strokeWidth={2.5} color="#15803D" />
+                Board-Level Ready
+              </div>
+              <div className={styles.heroTitleRow}>
+                <div className={styles.slidesIcon}>
+                  <div className={styles.slideIconInner}>
+                    <div className={styles.slideIconCorner} />
+                    <span className={styles.slideIconLetter}>P</span>
+                  </div>
+                </div>
+                <h1 className={styles.heroH1}>
+                  Client-Ready Consulting Deck — Generated in 12 Seconds
+                </h1>
+              </div>
+              <p className={styles.heroDesc}>Auto-built from engagement data, insights, and prior projects</p>
+              <p className={styles.heroDesc2}>Eliminates hours of manual slide preparation and standardizes delivery across engagements</p>
+              <p className={styles.heroCallout}>From raw data to client-ready presentation — instantly</p>
+            </div>
+
+            <div className={styles.heroRight}>
+              <div className={styles.slidesReadyBadge}>
+                <CheckCircle2 size={12} color="#15803D" strokeWidth={2.5} />
+                <span className={styles.slidesReadyText}>Client-Ready — Approved for Immediate Presentation</span>
+              </div>
+              <p className={styles.slidesCount}>{completeCount} Client-Ready Slides Generated</p>
+              <p className={styles.slidesSub}>Auto-synced with latest client and engagement data</p>
+            </div>
+          </div>
+
+          {/* Metrics strip */}
+          <div className={styles.metricsStrip}>
+            <p className={styles.metricsStripLabel}>Engagement Impact</p>
+            <div className={styles.metricsGrid}>
+              {METRICS.map(({ Icon, value, label, iconColor }) => (
+                <div key={label} className={styles.metricItem}>
+                  <div className={styles.metricIconBox}>
+                    <Icon size={18} color={iconColor} strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <p className={styles.metricValue}>{value}</p>
+                    <p className={styles.metricLabel}>{label}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Generate button */}
+          <div className={styles.generateRow}>
+            <button
+              onClick={handleGenerate}
+              className={styles.generateBtn}
+              style={{
+                backgroundColor: done ? '#111827' : generating ? '#E6CF00' : '#FFE700',
+                cursor: generating ? 'not-allowed' : 'pointer',
+                color: done ? '#fff' : '#1C1C2A',
+              }}
+              onMouseEnter={e => { if (!generating) e.currentTarget.style.opacity = '0.9' }}
+              onMouseLeave={e => { e.currentTarget.style.opacity = '1' }}
+            >
+              {generating
+                ? <><RefreshCw size={18} strokeWidth={2} style={{ animation: 'spin 1s linear infinite' }} />Generating Slides...</>
+                : done
+                  ? <><RefreshCw size={18} strokeWidth={2} />Re-generate Deck</>
+                  : <><Wand2 size={18} strokeWidth={2} />Generate Client Deck</>
+              }
+            </button>
+          </div>
+        </div>
+
+        {/* ── Slide grid ── */}
+        <div className={styles.slideGrid}>
+          {slides.map(slide => (
+            <SlideCard key={slide.num} {...slide}
+              onClick={() => slide.status === 'complete' && setPreview(slide)}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* ── AI Deck Assistant bar ── */}
+      <div className={styles.assistantBar}>
+        <div className={styles.assistantLeft}>
+          <div className={styles.assistantIconBox}>
+            <span style={{ fontSize: '18px' }}>🤖</span>
+          </div>
+          <div>
+            <p className={styles.assistantTitle}>AI Deck Assistant</p>
+            <p className={styles.assistantSub}>
+              {generating ? 'Generating slides in real time...' : done ? 'All slides complete — deck is ready to export' : 'Instantly generating client-ready presentations'}
+            </p>
+          </div>
+        </div>
+        <div className={styles.assistantStats}>
+          {[
+            { value: `${completeCount}/12`, label: 'SLIDES COMPLETE', color: '#16A34A' },
+            { value: String(inProgress),    label: 'IN PROGRESS',     color: '#111827' },
+            { value: String(pending),       label: 'PENDING',         color: '#111827' },
+            { value: '12s',                 label: 'TOTAL TIME',      color: '#111827' },
+          ].map(({ value, label, color }) => (
+            <div key={label} className={styles.assistantStatItem}>
+              <p className={styles.assistantStatValue} style={{ color }}>{value}</p>
+              <p className={styles.assistantStatLabel}>{label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  )
+}

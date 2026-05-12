@@ -1,0 +1,221 @@
+/* ─────────────────────────────────────────────
+   EngagementTable.module.css
+   Styles for the engagement listing table on the
+   Client Selection page.
+───────────────────────────────────────────── */
+
+/* ── Page heading ── */
+.heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.subheading {
+  font-size: 13px;
+  color: #6B7280;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+/* ── Table card ── */
+.card {
+  background-color: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+}
+
+/* ── Tabs bar ── */
+.tabBar {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #F3F4F6;
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-top: 16px;
+  gap: 4px;
+}
+
+.tab {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 8px 8px 0 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #6B7280;
+  transition: color 150ms, background-color 150ms;
+  position: relative;
+  border-bottom: 2px solid transparent;
+}
+
+.tab:hover { color: #374151; background-color: #F9FAFB; }
+
+.tabActive {
+  color: #111827;
+  border-bottom: 2px solid #111827;
+  margin-bottom: -1px;
+  padding-bottom: 10px;
+}
+
+/* ── Table ── */
+.tableWrapper { overflow-x: auto; }
+
+.table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+/* ── Column headers ── */
+.th {
+  padding: 12px 16px;
+  text-align: left;
+  background-color: #F9FAFB;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.thCheck { width: 48px; }
+
+.thSortBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6B7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: color 150ms;
+}
+.thSortBtn:hover { color: #374151; }
+
+.thLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6B7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Table rows ── */
+.row {
+  height: 68px;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.rowSelected { background-color: rgba(219, 234, 254, 0.4); }
+.rowDefault:hover { background-color: rgba(249, 250, 251, 0.7); }
+
+.td { padding: 0 16px; }
+.tdCheck { padding: 0 16px; width: 48px; }
+
+.checkbox {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border-color: #D1D5DB;
+  accent-color: #2563EB;
+}
+
+/* ── Client cell ── */
+.clientCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.clientName {
+  font-weight: 600;
+  font-size: 14px;
+  color: #111827;
+}
+
+.tdText {
+  font-size: 14px;
+  color: #4B5563;
+}
+
+/* ── Lead cell ── */
+.leadCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.leadAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.leadInitials {
+  color: #fff;
+  font-weight: 600;
+  font-size: 10px;
+}
+
+.leadName {
+  font-size: 14px;
+  color: #374151;
+}
+
+/* ── Pagination footer ── */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff;
+  border-top: 1px solid #F3F4F6;
+  padding: 14px 24px;
+}
+
+.paginationLabel {
+  font-size: 12px;
+  color: #6B7280;
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pageBtn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #E5E7EB;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #4B5563;
+  background-color: #fff;
+  cursor: pointer;
+  transition: background-color 150ms, border-color 150ms;
+}
+.pageBtn:hover { background-color: #F9FAFB; border-color: #D1D5DB; }
+
+.pageBtnActive {
+  background-color: #111827;
+  border-color: #111827;
+  color: #fff;
+}
+.pageBtnActive:hover { background-color: #111827; }

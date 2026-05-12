@@ -1,0 +1,78 @@
+/**
+ * globals.css
+ *
+ * Project:     EY InfroneX Strategic Engagement Dashboard
+ * Description: Global stylesheet — Tailwind CSS directives, base resets,
+ *              typography defaults, and custom scrollbar styling.
+ *
+ * Import order in main.jsx:
+ *   1. globals.css   (this file)  — base layer
+ *   2. utilities.css             — utility classes
+ *   3. animations.css            — keyframe animations
+ */
+
+/* ─────────────────────────────────────────────
+   TAILWIND CSS DIRECTIVES
+   Injects Tailwind's base, component, and
+   utility layers into the compiled stylesheet.
+───────────────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────
+   UNIVERSAL BOX-SIZING RESET
+   Ensures padding and border are included in
+   element dimensions (industry standard reset).
+───────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ─────────────────────────────────────────────
+   BODY / ROOT DEFAULTS
+   Sets font stack, background, and enables
+   sub-pixel font rendering on WebKit browsers.
+───────────────────────────────────────────── */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f3f4f6;
+
+  /* Smooth font rendering on macOS/iOS */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─────────────────────────────────────────────
+   CUSTOM SCROLLBAR STYLING
+   Applies a slim, neutral scrollbar across all
+   scrollable containers in the application.
+   Uses WebKit pseudo-elements (Chrome, Safari,
+   Edge Chromium).
+───────────────────────────────────────────── */
+
+/* Scrollbar track width and height */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+/* Scrollbar track background */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Scrollbar thumb (the draggable handle) */
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+/* Scrollbar thumb on hover — slightly darker for feedback */
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}

@@ -1,0 +1,37 @@
+/**
+ * utilities.css
+ *
+ * Project:     EY InfroneX Strategic Engagement Dashboard
+ * Description: Custom utility CSS classes that extend Tailwind's utility
+ *              layer. These classes are applied directly via className props
+ *              on React components throughout the application.
+ *
+ * Sections:
+ *   1. Card Hover Effects
+ */
+
+/* ─────────────────────────────────────────────
+   1. CARD HOVER EFFECTS
+   Applied via className="card-glow" on any
+   white card element across all pages.
+
+   Effect:
+   - Subtle yellow ring border glow
+   - Warm ambient yellow shadow
+   - 1px upward lift via translateY
+   - Smooth 200ms ease transition
+
+   NOTE: box-shadow uses !important to override
+   inline style={{ boxShadow }} props, which have
+   higher CSS specificity than class selectors.
+───────────────────────────────────────────── */
+.card-glow {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card-glow:hover {
+  box-shadow:
+    0 0 0 2px rgba(255, 230, 0, 0.3),
+    0 4px 24px rgba(255, 230, 0, 0.18) !important;
+  transform: translateY(-1px);
+}

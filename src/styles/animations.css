@@ -1,0 +1,30 @@
+/**
+ * animations.css
+ *
+ * Project:     EY InfroneX Strategic Engagement Dashboard
+ * Description: Centralised keyframe animation definitions used across
+ *              the application. Previously some animations were declared
+ *              inline via <style> tags inside component JSX — all
+ *              keyframes are consolidated here for maintainability.
+ *
+ * Sections:
+ *   1. Rotation / Spinner
+ */
+
+/* ─────────────────────────────────────────────
+   1. ROTATION / SPINNER
+   Used by the "Generating Slides..." button in
+   DeckGenerationPage to animate the RefreshCw
+   icon during the slide generation process.
+
+   Usage (inline style on element):
+     style={{ animation: 'spin 1s linear infinite' }}
+───────────────────────────────────────────── */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,542 @@
+/* ─────────────────────────────────────────────
+   DeckGenerationPage.module.css
+   Styles for the Deck Generation page.
+   The `spin` animation used by the regenerate
+   button is defined in styles/animations.css.
+───────────────────────────────────────────── */
+
+/* ── Page root ── */
+.page {
+  overflow-y: auto;
+  flex: 1;
+  background-color: #F3F4F6;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.inner { padding: 32px 40px; flex: 1; }
+
+/* ── Toast (top-center) ── */
+.toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #111827;
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  z-index: 300;
+  white-space: nowrap;
+}
+
+/* ── Hero card ── */
+.heroCard {
+  background-color: #fff;
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  margin-bottom: 28px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.heroTop {
+  padding: 36px 40px;
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+}
+
+.heroLeft { flex: 1; }
+
+.boardBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #15803D;
+  background-color: #DCFCE7;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1.5px solid #86EFAC;
+}
+
+.heroTitleRow {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.slidesIcon {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  background-color: #FFFBEB;
+  border: 1px solid #FEF3C7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.slideIconInner {
+  position: relative;
+  width: 38px;
+  height: 46px;
+  background-color: #1C1C2A;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slideIconCorner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 11px;
+  height: 11px;
+  background-color: #FFFBEB;
+  border-bottom-left-radius: 4px;
+}
+
+.slideIconLetter {
+  color: #fff;
+  font-weight: 900;
+  font-size: 18px;
+  font-family: Inter, sans-serif;
+  line-height: 1;
+}
+
+.heroH1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #111827;
+  margin: 4px 0 0;
+  line-height: 1.25;
+  font-family: Inter, sans-serif;
+}
+
+.heroDesc { font-size: 14px; color: #6B7280; margin: 0 0 6px; line-height: 1.5; }
+.heroDesc2 { font-size: 13px; color: #9CA3AF; margin: 0 0 16px; line-height: 1.5; }
+.heroCallout { font-size: 14px; font-weight: 700; color: #111827; margin: 0; }
+
+.heroRight {
+  width: 320px;
+  flex-shrink: 0;
+  border-left: 1px solid #E5E7EB;
+  padding-left: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slidesReadyBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background-color: #DCFCE7;
+  align-self: flex-start;
+}
+
+.slidesReadyText {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #15803D;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.slidesCount {
+  font-size: 26px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 8px;
+  line-height: 1.2;
+  font-family: Inter, sans-serif;
+}
+
+.slidesSub { font-size: 13px; color: #9CA3AF; margin: 0; line-height: 1.5; }
+
+/* ── Metrics strip ── */
+.metricsStrip {
+  background: linear-gradient(135deg, #FEFDF5 0%, #FCFBF4 33%, #F5F5F4 66%, #F7F7F4 100%);
+  border-top: 1px solid #F3F4F6;
+  border-bottom: 1px solid #F3F4F6;
+  padding: 20px 40px;
+}
+
+.metricsStripLabel {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9CA3AF;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.metricItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.metricIconBox {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.metricValue {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+  line-height: 1;
+  font-family: Inter, sans-serif;
+}
+
+.metricLabel {
+  font-size: 12px;
+  color: #9CA3AF;
+  margin: 3px 0 0;
+  line-height: 1;
+}
+
+/* ── Generate button area ── */
+.generateRow {
+  padding: 20px 40px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Background and cursor are dynamic — kept inline */
+.generateBtn {
+  width: 420px;
+  height: 52px;
+  border-radius: 30px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: Inter, sans-serif;
+  transition: opacity 200ms;
+}
+.generateBtn:hover { opacity: 0.9; }
+
+/* ── Slide grid ── */
+.slideGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding-bottom: 80px;
+}
+
+/* ── Slide card ── */
+.slideCard {
+  background-color: #fff;
+  border-radius: 14px;
+  border: 1px solid #E5E7EB;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 150ms, transform 150ms;
+}
+
+.slideCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.slideNumBox {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slideNumBoxActive  { background-color: #FFE700; }
+.slideNumBoxDimmed  { background-color: #F3F4F6; }
+
+.slideNum {
+  font-size: 13px;
+  font-weight: 800;
+  font-family: Inter, sans-serif;
+}
+
+.slideNumActive  { color: #1C1C2A; }
+.slideNumDimmed  { color: #9CA3AF; }
+
+.slideStatusBadge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.slideTitleActive  { color: #111827; }
+.slideTitleDimmed  { color: #9CA3AF; }
+.slideTitle {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  line-height: 1.3;
+  font-family: Inter, sans-serif;
+}
+
+.slideThumb { flex: 1; margin-bottom: 14px; }
+
+.slideDesc {
+  font-size: 12px;
+  color: #9CA3AF;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ── Slide modal ── */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modalBox {
+  background-color: #fff;
+  border-radius: 18px;
+  width: 560px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.modalHeader {
+  padding: 24px 24px 20px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.modalHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.modalHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modalNumBox {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background-color: #FFE700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalNumText {
+  font-size: 14px;
+  font-weight: 800;
+  color: #1C1C2A;
+  font-family: Inter, sans-serif;
+}
+
+.modalPreviewLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9CA3AF;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 3px;
+}
+
+.modalSlideTitle {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+  font-family: Inter, sans-serif;
+}
+
+.modalCloseBtn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #9CA3AF;
+}
+
+.modalThumbArea {
+  padding: 24px;
+  background-color: #FAFAFA;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.modalThumbBox {
+  background-color: #fff;
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+  padding: 24px;
+  min-height: 140px;
+}
+
+.modalBody { padding: 20px 24px; }
+
+.modalNotesLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9CA3AF;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.modalNotes {
+  font-size: 13px;
+  color: #374151;
+  margin: 0 0 20px;
+  line-height: 1.65;
+}
+
+.modalActions { display: flex; gap: 10px; }
+
+.modalOutlineBtn {
+  flex: 1;
+  height: 40px;
+  border-radius: 10px;
+  border: 1.5px solid #E5E7EB;
+  background-color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.modalPrimaryBtn {
+  flex: 1;
+  height: 40px;
+  border-radius: 10px;
+  border: none;
+  background-color: #FFE700;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1C1C2A;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* ── AI Deck Assistant sticky bar ── */
+.assistantBar {
+  position: sticky;
+  bottom: 0;
+  background-color: #fff;
+  border-top: 1px solid #E5E7EB;
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+  z-index: 20;
+}
+
+.assistantLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.assistantIconBox {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #1C1C2A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.assistantTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  font-family: Inter, sans-serif;
+}
+
+.assistantSub { font-size: 12px; color: #9CA3AF; margin: 0; }
+
+.assistantStats {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.assistantStatItem { text-align: center; }
+
+.assistantStatValue {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+  font-family: Inter, sans-serif;
+  line-height: 1;
+}
+
+.assistantStatLabel {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9CA3AF;
+  margin: 4px 0 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

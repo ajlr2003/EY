@@ -1,0 +1,459 @@
+/* ─────────────────────────────────────────────
+   DeliveryAccelerationPage.module.css
+   Styles for the AI Processing / Delivery
+   Acceleration page.
+   Dynamic values (timer colour, progress bar
+   width) remain as inline styles in JSX.
+───────────────────────────────────────────── */
+
+/* ── Page root ── */
+.page {
+  overflow-x: auto;
+  overflow-y: auto;
+  min-height: 100%;
+  background-color: #F3F4F6;
+}
+
+.inner { padding: 28px 32px; box-sizing: border-box; }
+
+/* ── Hero dark card ── */
+.heroCard {
+  background: linear-gradient(to right, #2E2E38 0%, #373741 100%);
+  border-radius: 16px;
+  padding: 32px 36px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+}
+
+.heroTopRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.activeBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.activeBadgeText {
+  font-size: 10px;
+  font-weight: 700;
+  color: #FFE700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.timerBlock { text-align: right; }
+
+.timerLabel {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.38);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin: 0 0 5px;
+}
+
+/* Timer value colour is dynamic (yellow/green) — kept inline */
+.timerValue {
+  font-size: 46px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+  font-family: Inter, monospace;
+}
+
+.heroTitle {
+  font-size: 34px;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 10px;
+  line-height: 1.15;
+  font-family: Inter, sans-serif;
+}
+
+.heroSubtitle {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.42);
+  margin: 0 0 30px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.subtitleDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #FFE700;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ── Pipeline step chain ── */
+.stepChain {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.stepWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.stepConnector {
+  flex: 1;
+  height: 2px;
+  margin-top: 12px;
+  transition: background-color 300ms;
+}
+
+/* Step label colour is dynamic — kept inline */
+.stepLabel {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-top: 7px;
+  text-align: center;
+  white-space: pre;
+  line-height: 1.4;
+  font-family: Inter, sans-serif;
+}
+
+/* ── Progress bar ── */
+.progressTrack {
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Progress fill colour + width are dynamic — kept inline */
+.progressFill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s linear;
+}
+
+/* ── Two-column body ── */
+.body {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.leftCol { flex: 1; min-width: 0; }
+
+.colHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.colTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  font-family: Inter, sans-serif;
+}
+
+.autoSyncBadge {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9CA3AF;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* ── Workstream card ── */
+.workstreamCard {
+  background-color: #fff;
+  border-radius: 14px;
+  border: 1px solid #E5E7EB;
+  padding: 24px 26px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.workstreamCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.workstreamTitle {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 5px;
+  font-family: Inter, sans-serif;
+}
+
+.workstreamSub {
+  font-size: 13px;
+  color: #6B7280;
+  margin: 0;
+}
+
+.progressBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #FEF9C3;
+  color: #92400E;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
+.subPanels { display: flex; gap: 14px; }
+
+/* ── Scorecard panel ── */
+.scorecardPanel {
+  flex: 1;
+  min-width: 0;
+  background-color: #F9FAFB;
+  border: 1px solid #F0F0F3;
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.scorecardHeader {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.scorecardHeaderText {
+  font-size: 10px;
+  font-weight: 700;
+  color: #6B7280;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.scorecardList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.scorecardItem { display: flex; gap: 11px; align-items: flex-start; }
+
+.checkBadge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #DCFCE7;
+  border: 2px solid #22C55E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.scorecardItemTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 4px;
+}
+
+.scorecardItemDesc {
+  font-size: 12px;
+  color: #6B7280;
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+
+.readyBadge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #16A34A;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.readyDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #22C55E;
+  display: inline-block;
+}
+
+/* ── Terminal panel ── */
+.terminal {
+  flex: 1;
+  min-width: 0;
+  background-color: #0F0F1A;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.terminalHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.terminalPrompt {
+  font-size: 13px;
+  color: #FFE700;
+  font-family: monospace;
+  line-height: 1;
+}
+
+.terminalLabel {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.38);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.terminalBody {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11.5px;
+  line-height: 1.8;
+}
+
+.termSuccess { margin: 0 0 2px; color: #4ADE80; }
+.termMuted   { margin: 0 0 2px; color: rgba(255, 255, 255, 0.58); }
+.termWarn    { margin: 0 0 2px; color: #FFE700; }
+
+/* ── Right telemetry column ── */
+.rightCol {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.telemetryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.healthBadge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #16A34A;
+}
+
+.healthDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #22C55E;
+  display: inline-block;
+}
+
+.telemetryCard {
+  background-color: #fff;
+  border-radius: 14px;
+  border: 1px solid #E5E7EB;
+  padding: 22px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.sectionLabel {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9CA3AF;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.sparklineWrapper { margin: 0 -4px 4px; }
+
+.cpuGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding-top: 16px;
+  border-top: 1px solid #F3F4F6;
+}
+
+.cpuItem { text-align: center; }
+
+.cpuLabel {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9CA3AF;
+  letter-spacing: 0.07em;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+}
+
+.cpuValue {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+  line-height: 1;
+}
+
+/* ── Engagement Feed ── */
+.feedLabel {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9CA3AF;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.feedItem {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.feedDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.feedItemTitle {
+  font-size: 12px;
+  color: #374151;
+  margin: 0 0 2px;
+  line-height: 1.45;
+}
+
+.feedItemTime {
+  font-size: 11px;
+  color: #9CA3AF;
+  margin: 0;
+}

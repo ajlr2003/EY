@@ -1,0 +1,530 @@
+/* ─────────────────────────────────────────────
+   EngagementMemoryPage.module.css
+   Styles for the Engagement Memory page.
+───────────────────────────────────────────── */
+
+/* ── Page root ── */
+.page {
+  overflow-y: auto;
+  flex: 1;
+  background-color: #F3F4F6;
+  position: relative;
+}
+
+.inner { padding: 32px 40px; }
+
+/* ── Top-center toast ── */
+.toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #111827;
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  z-index: 300;
+  white-space: nowrap;
+}
+
+/* ── Hero card ── */
+.heroCard {
+  background-color: #fff;
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  margin-bottom: 28px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.heroTop {
+  padding: 28px 36px;
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+
+.heroLeft { flex: 1; }
+
+.heroTitleRow {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.heroIconBox {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background-color: #FEF9C3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.heroTitle {
+  font-size: 30px;
+  font-weight: 700;
+  color: #2E2E38;
+  margin: 0 0 8px;
+  line-height: 1.2;
+  font-family: Inter, sans-serif;
+}
+
+.heroDesc {
+  font-size: 16px;
+  font-weight: 500;
+  color: #4B5563;
+  margin: 0;
+  line-height: 1.5;
+  font-family: Inter, sans-serif;
+}
+
+.heroRight {
+  width: 314px;
+  flex-shrink: 0;
+  border-left: 1px solid #E5E7EB;
+  padding-left: 32px;
+}
+
+.institutionalBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background-color: #EFF6FF;
+  border: 1.5px solid #93C5FD;
+  margin-bottom: 12px;
+  max-width: 100%;
+}
+
+.institutionalText {
+  font-size: 11px;
+  font-weight: 800;
+  color: #1D4ED8;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-family: Inter, sans-serif;
+}
+
+.heroCount {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2E2E38;
+  margin: 0 0 4px;
+  line-height: 1;
+  font-family: Inter, sans-serif;
+}
+
+.heroCountSub { font-size: 14px; color: #6B7280; margin: 0; font-family: Inter, sans-serif; }
+
+/* ── Metrics strip ── */
+.metricsStrip {
+  background: linear-gradient(135deg, #FEFDF5 0%, #FCFBF4 33%, #F5F5F4 66%, #F7F7F4 100%);
+  border-top: 1px solid #F3F4F6;
+  padding: 18px 36px;
+}
+
+.metricsStripLabel {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9CA3AF;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.metricItem { display: flex; align-items: center; gap: 12px; }
+
+.metricIconBox {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.metricValue {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+  line-height: 1;
+  font-family: Inter, sans-serif;
+}
+
+.metricLabel { font-size: 12px; color: #9CA3AF; margin: 3px 0 0; line-height: 1; }
+
+/* ── Section card (Similar Engagements, Assets, Benchmarks) ── */
+.sectionCard {
+  background-color: #fff;
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.sectionCardLast { margin-bottom: 0; }
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.sectionTitle {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+  font-family: Inter, sans-serif;
+}
+
+.sectionCount {
+  font-size: 13px;
+  color: #9CA3AF;
+  font-weight: 500;
+  white-space: nowrap;
+  margin-left: 16px;
+  padding-top: 4px;
+}
+
+.sectionSub { font-size: 13px; color: #6B7280; margin: 0 0 24px; }
+
+.threeColGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* ── Engagement card ── */
+.engCard {
+  background-color: #fff;
+  border-radius: 14px;
+  border: 1px solid #E5E7EB;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.engCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.matchBadge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #6EE7B7 0%, #059669 100%);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.engQuarter { font-size: 12px; color: #9CA3AF; }
+
+.engTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 10px;
+  line-height: 1.3;
+  font-family: Inter, sans-serif;
+}
+
+.engTags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+.engTag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.engDesc { font-size: 13px; color: #6B7280; margin: 0 0 16px; line-height: 1.55; flex: 1; }
+
+.viewInsightsBtn {
+  width: 100%;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #EEE8A0;
+  background-color: #FAF7D5;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1C1C2A;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+.viewInsightsBtn:hover { background-color: #F5F0C0; }
+
+/* ── Asset card ── */
+.assetCard {
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.assetHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.assetIconBox {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.assetTitle {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+  font-family: Inter, sans-serif;
+}
+
+.assetSubtitle { font-size: 11px; margin: 0; opacity: 0.7; }
+
+.assetList { display: flex; flex-direction: column; gap: 8px; }
+
+.assetItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background-color 150ms;
+}
+
+.assetItemApplied { background-color: rgba(255, 255, 255, 0.6); }
+
+.assetDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.assetItemText { font-size: 13px; color: #374151; }
+.assetItemTextApplied { color: #16A34A; font-weight: 600; }
+
+.assetAppliedLabel {
+  font-size: 10px;
+  color: #16A34A;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+/* ── Benchmark card ── */
+.benchCard {
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition: box-shadow 150ms;
+}
+
+.benchHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.benchBadgeBox {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.benchBadgeText { font-size: 14px; font-weight: 800; font-family: Inter, sans-serif; }
+
+.benchContent { flex: 1; }
+
+.benchTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.benchTitle { font-size: 16px; font-weight: 700; color: #111827; margin: 0 0 4px; font-family: Inter, sans-serif; }
+.benchSub   { font-size: 12px; color: #9CA3AF; margin: 0; }
+
+.benchChevron { color: #9CA3AF; flex-shrink: 0; margin-left: 8px; }
+
+.benchBody { font-size: 13px; margin: 12px 0 0 62px; line-height: 1.6; }
+
+.benchDetail {
+  margin-top: 14px;
+  padding-top: 14px;
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.7;
+}
+
+/* ── Insight Modal ── */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modalBox {
+  background-color: #fff;
+  border-radius: 18px;
+  width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.modalHeader {
+  padding: 24px 24px 20px;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.modalHeaderRow { display: flex; justify-content: space-between; align-items: flex-start; }
+
+.modalMatchBadge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #6EE7B7 0%, #059669 100%);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.modalBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.modalQuarter { font-size: 12px; color: #9CA3AF; }
+
+.modalTitle {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 10px;
+  font-family: Inter, sans-serif;
+}
+
+.modalTags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.modalTag { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+
+.modalCloseBtn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #9CA3AF;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.modalBody { padding: 20px 24px; }
+
+.modalSectionLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9CA3AF;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.insightsList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.insightItem {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  background-color: #F9FAFB;
+  border-radius: 12px;
+}
+
+.insightEmoji { font-size: 20px; flex-shrink: 0; }
+
+.insightTitle { font-size: 13px; font-weight: 700; color: #111827; margin: 0 0 4px; }
+.insightBody  { font-size: 13px; color: #6B7280; margin: 0; line-height: 1.6; }
+
+.reusableList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.reusableItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.reusableText { font-size: 13px; color: #374151; font-weight: 500; }
+
+.applyBtn {
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  border: none;
+  background-color: #FAF7D5;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1C1C2A;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 150ms;
+}
+.applyBtn:hover { background-color: #F5F0C0; }
